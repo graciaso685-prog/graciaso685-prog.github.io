@@ -106,6 +106,20 @@ nav.tabs a[aria-current="page"] { background: var(--brand); color: var(--brand-i
 .legal a { color: var(--muted); }
 .legal a:hover { color: var(--ink); }
 #install { display: inline-block; text-decoration: none; margin-left: 8px; background: var(--sun); color: var(--sun-ink); border: 0; border-radius: 999px; font: 600 13px var(--font-body); padding: 7px 14px; cursor: pointer; }
+.tester { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--sun); border-radius: 16px; padding: 20px 22px; margin: 0 0 28px; max-width: 640px; }
+.tester h3 { font-size: 19px; margin-bottom: 6px; }
+.tester p { margin: 0 0 12px; color: var(--muted); }
+.tester ol { margin: 0 0 16px; padding-left: 22px; }
+.tester li { margin-bottom: 6px; }
+.tester .actions { margin: 0; }
+.tester .small { font-size: 14px; margin: 14px 0 0; }
+.tester-banner { display: flex; align-items: center; gap: 14px; margin-top: 36px; padding: 14px 18px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--sun); border-radius: 16px; color: var(--ink); text-decoration: none; max-width: 640px; }
+.tester-banner img { width: 48px; height: 48px; border-radius: 12px; flex: none; }
+.tester-banner span { flex: 1; min-width: 0; }
+.tester-banner b { display: block; }
+.tester-banner small { color: var(--muted); font-size: 14px; }
+.tester-banner i { font-style: normal; font-size: 22px; color: var(--muted); }
+.tester-banner:hover i { color: var(--ink); }
 .soon { display: inline-flex; align-items: center; gap: 8px; border: 1.5px dashed var(--line); color: var(--muted); font-weight: 600; padding: 11px 18px; border-radius: 12px; font-size: 15px; }
 .detail h2 { font-size: clamp(28px, 4.4vw, 42px); letter-spacing: -0.02em; margin-bottom: 4px; }
 .detail .by { color: var(--muted); margin: 0 0 18px; }
@@ -217,6 +231,10 @@ footer a { color: var(--muted); }
         </div>
         <div class="board" id="board" aria-hidden="true"></div>
       </div>
+      <a class="tester-banner" id="t-banner" href="#projet-glimmer-maze" hidden>
+        <img src="/glimmer-maze/icons/icon-192.png" alt="" width="48" height="48">
+        <span><b data-i="t_banner"></b><small data-i="t_banner_sub"></small></span><i aria-hidden="true">→</i>
+      </a>
     </section>
 
     <!-- PROJETS : icônes seulement -->
@@ -294,6 +312,16 @@ footer a { color: var(--muted); }
             <a class="btn" href="/glimmer-maze/" target="_blank" rel="noopener" data-i="g_cta"></a>
             <span class="soon" data-i="g_soon" id="g-soon"></span>
             <a class="btn sun" id="g-play" href="#" target="_blank" rel="noopener" data-i="m_cta" hidden></a>
+          </div>
+          <div class="tester" id="g-test" hidden>
+            <h3 data-i="t_h"></h3>
+            <p data-i="t_p"></p>
+            <ol><li data-i="t_s1"></li><li data-i="t_s2"></li><li data-i="t_s3"></li></ol>
+            <div class="actions">
+              <a class="btn" id="t-group" href="#" target="_blank" rel="noopener" data-i="t_join"></a>
+              <a class="btn sun" id="t-optin" href="#" target="_blank" rel="noopener" data-i="t_optin"></a>
+            </div>
+            <p class="small" data-i="t_note"></p>
           </div>
           <nav class="legal" aria-label="Glimmer Maze"><a href="/glimmer-maze/privacy.html" data-i="privacy_full"></a></nav>
         </div>
@@ -385,6 +413,13 @@ function applyContent(c) {
   document.getElementById("g-play").hidden = !url;
   document.getElementById("g-soon").hidden = !!url;
   if (url) document.getElementById("g-play").href = url;
+  // Appel aux testeurs du test fermé (activé depuis l'appli admin)
+  var t = c.testers || {}, grp = typeof t.group === "string" && /^https:\/\/groups\.google\.com\//.test(t.group) ? t.group : "";
+  var opt = typeof t.optin === "string" && /^https:\/\/play\.google\.com\//.test(t.optin) ? t.optin : "https://play.google.com/apps/testing/io.github.graciaso685prog.glimmermaze";
+  var on = !!(t.on && grp);
+  document.getElementById("g-test").hidden = !on;
+  document.getElementById("t-banner").hidden = !on;
+  if (on) { document.getElementById("t-group").href = grp; document.getElementById("t-optin").href = opt; }
 }
 try { applyContent(JSON.parse(localStorage.getItem("studiom_content") || "null")); } catch (e) {}
 
